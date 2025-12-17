@@ -1,0 +1,205 @@
+{
+	"info": {
+		"_postman_id": "db538a32-3ae4-4440-b51a-1a1a5e0531c7",
+		"name": "Github issues CRUD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50861150",
+		"_collection_link": "https://m-perrine-1847168.postman.co/workspace/Orphelie's-Workspace~98be0207-0bfc-4e44-8b8b-bfca928f800e/collection/50861150-db538a32-3ae4-4440-b51a-1a1a5e0531c7?action=share&source=collection_link&creator=50861150"
+	},
+	"item": [
+		{
+			"name": "user",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{auth_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/user",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "issues",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/repos/{{repo_owner}}/{{repo_name}}/issues",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"repos",
+						"{{repo_owner}}",
+						"{{repo_name}}",
+						"issues"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "issue",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let jsonData = pm.response.json();\r",
+							"pm.environment.set(\"issue_id\", jsonData.number);\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{auth_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Test issue from Postman\",\r\n  \"body\": \"Creating an issue since there is none\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/repos/{{repo_owner}}/{{repo_name}}/issues",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"repos",
+						"{{repo_owner}}",
+						"{{repo_name}}",
+						"issues"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "issue (update)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{auth_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Test issue from Postman\",\r\n  \"body\": \"Update the body of Created issue since now there is one\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/repos/{{repo_owner}}/{{repo_name}}/issues/{{issue_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"repos",
+						"{{repo_owner}}",
+						"{{repo_name}}",
+						"issues",
+						"{{issue_id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "issue (close)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{auth_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"state\": \"closed\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/repos/{{repo_owner}}/{{repo_name}}/issues/{{issue_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"repos",
+						"{{repo_owner}}",
+						"{{repo_name}}",
+						"issues",
+						"{{issue_id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
